@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Proxy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-globe"></i>
+                <h1>Red Proxy</h1>
+            </div>
+            <div class="proxy-status">
+                <span id="proxyStatus" class="status-active">
+                    <i class="fas fa-shield-alt"></i> Proxy Active
+                </span>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search with DuckDuckGo or enter URL...">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="search-options">
+                <button id="newTabBtn" class="btn">
+                    <i class="fas fa-plus"></i> New Tab
+                </button>
+                <button id="ddgSearchBtn" class="btn">
+                    <i class="fab fa-searchengin"></i> DuckDuckGo
+                </button>
+                <button id="toggleProxyBtn" class="btn">
+                    <i class="fas fa-sync-alt"></i> Toggle Proxy
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tabs-list" id="tabsList">
+                <div class="tab active" data-tab-id="tab1">
+                    <span>New Tab</span>
+                    <button class="tab-close">&times;</button>
+                </div>
+            </div>
+            <button id="addTabBtn" class="add-tab-btn">+</button>
+        </div>
+
+        <!-- Browser Content -->
+        <div class="browser-container">
+            <div class="tab-content active" id="tab1">
+                <div class="url-bar">
+                    <input type="text" id="urlInput1" placeholder="Enter URL...">
+                    <button class="go-btn" data-tab="tab1">Go</button>
+                </div>
+                <iframe id="browserFrame1" class="browser-frame" src="https://duckduckgo.com"></iframe>
+            </div>
+        </div>
+
+        <!-- Mercury Workshop Proxy Controls -->
+        <div class="proxy-controls">
+            <h3><i class="fas fa-tools"></i> Mercury Workshop Proxy Settings</h3>
+            <div class="proxy-settings">
+                <div class="setting">
+                    <label>Proxy Method:</label>
+                    <select id="proxyMethod">
+                        <option value="fetch">Fetch API</option>
+                        <option value="cors">CORS Proxy</option>
+                        <option value="ultraviolet">Ultraviolet</option>
+                    </select>
+                </div>
+                <div class="setting">
+                    <label>Encryption:</label>
+                    <select id="encryptionType">
+                        <option value="none">None</option>
+                        <option value="aes">AES-256</option>
+                        <option value="xor">XOR</option>
+                    </select>
+                </div>
+                <button id="applySettings" class="btn">
+                    <i class="fas fa-check"></i> Apply Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
